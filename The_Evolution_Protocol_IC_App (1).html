@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080a08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>THE EVOLUTION PROTOCOL</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#050705;--panel:#0d100d;--line:#34392f;--text:#d7d8c8;--muted:#777d6d;--accent:#aeb788}
+body{margin:0;background:radial-gradient(circle at top,#1b211b 0,#080a08 52%,#030403 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid #454b3c;padding:15px max(16px,env(safe-area-inset-left)) 15px max(16px,env(safe-area-inset-right));background:rgba(11,14,11,.97);display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;letter-spacing:2.5px;color:#b5bd91;font-size:13px}.status{font-size:9px;color:#777d6c;letter-spacing:1.5px}
+.container{width:min(1200px,100%);margin:auto;padding:16px}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:16px;margin-bottom:16px}.panel{background:rgba(13,16,13,.96);border:1px solid #3b4135;padding:18px;box-shadow:0 0 25px rgba(0,0,0,.35);border-radius:3px}
+.panel-title{color:#8e967b;font-size:10px;letter-spacing:2.5px;margin-bottom:13px}
+.protocol-title{font-size:30px;font-weight:bold;letter-spacing:3px;line-height:1.1}.objective{margin-top:8px;color:#777d6d;font-size:11px;letter-spacing:.7px;line-height:1.5}
+.codename{font-size:38px;font-weight:bold;letter-spacing:4px;margin-top:23px}.rank{color:#aeb788;margin-top:7px;font-size:13px}
+.xpbar{height:8px;background:#242820;margin-top:16px;overflow:hidden}.xpfill{height:100%;width:0;background:#9da975;transition:.4s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{border:1px solid #34392f;padding:11px}.stat-name{font-size:9px;color:#737a69}.stat-value{font-size:21px;margin-top:5px}
+.focus-banner{border-left:3px solid #89956b;background:#111511;padding:13px;margin-top:18px}.focus-day{font-size:10px;color:#737a69;letter-spacing:1.8px}.focus-name{font-size:23px;font-weight:bold;margin-top:4px}.focus-description{margin-top:7px;color:#898f80;font-size:11px;line-height:1.5}
+.protocol-status{font-size:38px;font-weight:bold}.status-small{color:#777d6d;font-size:10px;letter-spacing:1.8px}.growth{margin-top:20px}.progress-text{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}.growth-score{font-size:30px;font-weight:bold;margin-top:13px}.growth-label{color:#777d6d;font-size:10px;letter-spacing:1.5px}
+.quote{color:#747b6b;font-style:italic;line-height:1.6;font-size:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid #30362d;padding:9px 3px;text-align:center;font-size:9px;color:#737a69}.day.active{border-color:#89956b;color:#c1c99a;background:#151914}.day.complete{background:#1b211a;color:#aeb788}
+.mission-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.missions{display:flex;flex-direction:column;gap:8px}.mission{display:grid;grid-template-columns:38px 1fr auto;align-items:center;padding:13px;border:1px solid #30362d;background:#101310;transition:.2s}.mission.complete{opacity:.45}.mission.complete .mission-name{text-decoration:line-through}
+.check{width:24px;height:24px;border:1px solid #737b63;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}.complete .check{background:#89956b;color:#111}
+.mission-name{font-weight:bold;font-size:13px;line-height:1.35}.mission-meta{color:#777d6d;font-size:9px;margin-top:5px;letter-spacing:.5px}.xp{color:#aab57d;font-size:11px;text-align:right}.difficulty{font-size:8px;letter-spacing:1px;margin-top:4px;text-align:right;color:#686e60}.hard,.extreme{color:#b8c08f}
+.add{margin-top:12px;display:grid;grid-template-columns:1fr 82px;gap:7px}input{width:100%;background:#0b0e0b;border:1px solid #3b4135;color:white;padding:12px;border-radius:0;outline:none}input:focus{border-color:#737b63}
+button{background:#1c211a;color:#c7cbb5;border:1px solid #59604d;padding:10px 11px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:10px;min-height:40px}button:active{background:#30372a;transform:translateY(1px)}
+.schedule{display:grid;grid-template-columns:75px 1fr;gap:7px}.time{color:#727867;font-size:10px;padding:12px 0}.event{border-left:2px solid #687152;background:#111511;padding:11px;font-size:11px}
+@media(max-width:800px){header{padding:13px 14px}.logo{font-size:11px;letter-spacing:2px}.status{font-size:8px}.container{padding:11px}.hero{grid-template-columns:1fr;gap:11px}.panel{padding:14px}.protocol-title{font-size:24px}.codename{font-size:32px}.focus-name{font-size:21px}.protocol-status{font-size:34px}.week{gap:3px}.day{padding:8px 1px;font-size:8px}.mission{grid-template-columns:34px 1fr auto;padding:11px}.mission-name{font-size:12px}.xp{font-size:10px}.add{grid-template-columns:1fr 72px}.schedule{grid-template-columns:62px 1fr}}
+@media(max-width:390px){.stats{gap:5px}.stat{padding:9px}.stat-value{font-size:18px}.protocol-title{font-size:21px}.mission{grid-template-columns:32px 1fr 48px}.mission-name{font-size:11px}.xp{font-size:9px}.difficulty{font-size:7px}}
+</style>
+<style>
+html,body{width:100%;min-height:100%;overscroll-behavior:none}
+body{padding-bottom:env(safe-area-inset-bottom);user-select:none}
+input{user-select:text}
+header{padding-top:max(13px,env(safe-area-inset-top));position:sticky}
+.container{padding-bottom:28px}
+button,.check{touch-action:manipulation}
+.app-shell{max-width:520px;margin:0 auto}
+.app-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.app-badge{font-size:9px;letter-spacing:2px;color:#747b6b;border:1px solid #30362d;padding:6px 8px}
+.launch{position:fixed;inset:0;z-index:100;background:#050705;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s,visibility .35s}
+.launch.hide{opacity:0;visibility:hidden;pointer-events:none}
+.launch-card{width:min(100%,430px);text-align:center;border:1px solid #3b4135;background:#0d100d;padding:34px 24px;box-shadow:0 0 35px #000}
+.launch-mark{width:76px;height:76px;margin:0 auto 22px;border:1px solid #89956b;display:grid;place-items:center;color:#aeb788;font-size:25px;font-weight:bold;letter-spacing:3px}
+.launch-title{font-size:24px;font-weight:bold;letter-spacing:3px;line-height:1.2}
+.launch-sub{margin-top:10px;color:#777d6d;font-size:10px;letter-spacing:2px}
+.launch-button{margin-top:28px;width:100%;min-height:48px;font-weight:bold}
+.bottom-nav{position:sticky;bottom:0;z-index:8;margin:14px -1px 0;padding:8px;background:rgba(8,10,8,.96);border:1px solid #30362d;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;backdrop-filter:blur(8px)}
+.bottom-nav button{min-height:44px;font-size:9px}
+.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(10px);background:#151914;border:1px solid #59604d;padding:10px 14px;color:#c7cbb5;font-size:10px;letter-spacing:1px;opacity:0;pointer-events:none;transition:.25s;z-index:120;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:801px){.app-shell{max-width:1200px}.bottom-nav{display:none}}
+</style>
+
+</head>
+<body>
+<div class="launch" id="launch">
+  <div class="launch-card">
+    <div class="launch-mark">IC</div>
+    <div class="launch-title">THE EVOLUTION<br>PROTOCOL</div>
+    <div class="launch-sub">INDIVIDUAL COMMAND // SYSTEM ONLINE</div>
+    <button class="launch-button" onclick="enterApp()">ENTER COMMAND</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="app-shell">
+<header><div class="logo">THE EVOLUTION PROTOCOL</div><div class="status">IC // ONLINE</div></header>
+<div class="container">
+<div class="hero">
+<div class="panel">
+<div class="panel-title">INDIVIDUAL COMMAND // PROFILE</div>
+<div class="protocol-title">THE EVOLUTION PROTOCOL</div>
+<div class="objective">OBJECTIVE: BECOME MORE CAPABLE THAN YESTERDAY</div>
+<div class="codename">IC</div><div class="rank" id="rank">RECRUIT</div>
+<div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
+<div class="stats">
+<div class="stat"><div class="stat-name">DISCIPLINE</div><div class="stat-value" id="discipline">0</div></div>
+<div class="stat"><div class="stat-name">FOCUS</div><div class="stat-value" id="focus">0</div></div>
+<div class="stat"><div class="stat-name">CAPABILITY</div><div class="stat-value" id="capability">0</div></div>
+</div>
+<div class="focus-banner"><div class="focus-day" id="focusDay"></div><div class="focus-name" id="focusName"></div><div class="focus-description" id="focusDescription"></div></div>
+</div>
+<div class="panel">
+<div class="panel-title">CURRENT STATUS</div><div class="protocol-status" id="protocolStatus">0%</div><div class="status-small">DAILY GROWTH</div>
+<div class="growth"><div class="progress-text"><span>MISSION COMPLETION</span><span id="percentage">0%</span></div><div class="xpbar"><div class="xpfill" id="dailyFill"></div></div><div class="growth-score" id="growthScore">0</div><div class="growth-label">GROWTH SCORE / 100</div></div>
+<p class="quote">"Become harder to break, harder to distract, and more capable every day."</p>
+</div>
+</div>
+<div class="panel"><div class="panel-title">WEEKLY OPERATION</div><div class="week" id="week"></div></div>
+<br>
+<div class="panel">
+<div class="mission-header"><div class="panel-title">DAILY DIRECTIVES</div><button onclick="resetDay()">RESET DAY</button></div>
+<div class="missions" id="missions"></div>
+<div class="add"><input id="missionInput" placeholder="ENTER ADDITIONAL DIRECTIVE..." autocomplete="off"><button onclick="addMission()">ADD</button></div>
+</div>
+<br>
+<div class="panel"><div class="panel-title">DAILY OPERATIONS</div><div class="schedule">
+<div class="time">06:30</div><div class="event">WAKE — IMMEDIATE MOBILISATION</div>
+<div class="time">07:00</div><div class="event">PHYSICAL TRAINING</div>
+<div class="time">08:00</div><div class="event">FUEL / PREPARE FOR OPERATIONS</div>
+<div class="time">12:00</div><div class="event">MIDDAY STATUS CHECK</div>
+<div class="time">18:00</div><div class="event">EVENING OPERATIONS</div>
+<div class="time">21:00</div><div class="event">DEBRIEF / TOMORROW'S PLAN</div>
+<div class="time">22:30</div><div class="event">RECOVERY / SLEEP</div>
+</div></div>
+</div>
+<script>
+const WEEK={
+0:{day:"SUNDAY",focus:"RESET",description:"Review the week. Prepare the next. Recover without becoming passive.",missions:[["Conduct weekly review",60,"focus","hard"],["Plan next week's priorities",50,"focus","hard"],["Reset and deep-clean your room",45,"discipline","hard"],["Prepare clothes and food for Monday",30,"discipline","normal"],["Review finances and upcoming commitments",40,"capability","hard"],["Complete recovery activity",25,"capability","normal"]]},
+1:{day:"MONDAY",focus:"DISCIPLINE",description:"Establish control. Attack the hardest task first.",missions:[["Hard training session",70,"capability","extreme"],["Deep-clean your environment",50,"discipline","hard"],["Complete the hardest task first",70,"focus","extreme"],["No unnecessary phone use",40,"discipline","hard"],["Wake immediately — no snooze",25,"discipline","normal"],["Plan tomorrow before sleep",25,"focus","normal"]]},
+2:{day:"TUESDAY",focus:"STRENGTH",description:"Build physical capacity. Become harder to break.",missions:[["Heavy strength training",80,"capability","extreme"],["Hit your protein and nutrition target",40,"capability","hard"],["Complete mobility work",30,"capability","normal"],["Complete a physically demanding task",60,"capability","hard"],["Walk outdoors for 30+ minutes",25,"capability","normal"],["Recover properly tonight",30,"discipline","normal"]]},
+3:{day:"WEDNESDAY",focus:"MENTAL",description:"Train concentration. Face difficult work without escape.",missions:[["90 minutes of deep work",80,"focus","extreme"],["Read for 30+ minutes",35,"focus","normal"],["Journal and conduct a personal debrief",35,"focus","normal"],["Complete the task you've been avoiding",70,"discipline","extreme"],["60 minutes with phone completely away",45,"focus","hard"],["Write tomorrow's top three priorities",20,"focus","normal"]]},
+4:{day:"THURSDAY",focus:"CAPABILITY",description:"Acquire useful skills and solve problems instead of avoiding them.",missions:[["Learn a useful practical skill",70,"capability","extreme"],["Complete a practical job you've delayed",60,"capability","hard"],["Organise finances / upcoming plans",50,"discipline","hard"],["Fix or improve something in your environment",45,"capability","hard"],["Spend 30 minutes learning",30,"focus","normal"],["Document what you learned",25,"focus","normal"]]},
+5:{day:"FRIDAY",focus:"RESILIENCE",description:"Do difficult things deliberately. Remove the habit of retreat.",missions:[["Hard workout",75,"capability","extreme"],["Complete an uncomfortable task",70,"discipline","extreme"],["Cold finish to shower",30,"discipline","hard"],["Zero deliberate procrastination",60,"discipline","hard"],["Finish one task you would normally postpone",50,"focus","hard"],["No useless scrolling tonight",35,"discipline","normal"]]},
+6:{day:"SATURDAY",focus:"LIFE",description:"Build a life worth protecting. Capability extends beyond work.",missions:[["Big environmental clean",50,"discipline","hard"],["Outdoor activity",45,"capability","hard"],["Quality time with family / friends",40,"capability","normal"],["Work on a personal project",65,"focus","hard"],["Complete one useful life task",40,"capability","normal"],["Do something outside your normal routine",35,"capability","normal"]]}
+};
+const today=new Date().getDay();
+let data=JSON.parse(localStorage.getItem("evolutionProtocol"))||{xp:0,streak:0,completedDays:{},missions:[],stats:{discipline:0,focus:0,capability:0}};
+function dateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function save(){localStorage.setItem("evolutionProtocol",JSON.stringify(data))}
+function createDailyMissions(){
+const key=dateKey();
+if(data.dailyDate===key&&data.missions.length)return;
+data.missions=WEEK[today].missions.map(x=>({name:x[0],xp:x[1],stat:x[2],difficulty:x[3],done:false,custom:false}));
+data.dailyDate=key;save();
+}
+function getRank(){if(data.xp>=10000)return"COMMANDER";if(data.xp>=7500)return"ELITE OPERATIVE";if(data.xp>=5000)return"SPECIAL OPERATIONS";if(data.xp>=3000)return"FIELD OPERATIVE";if(data.xp>=1500)return"ADVANCED RECRUIT";if(data.xp>=500)return"OPERATIVE";return"RECRUIT"}
+function getGrowth(){let possible=data.missions.reduce((a,m)=>a+m.xp,0),earned=data.missions.filter(m=>m.done).reduce((a,m)=>a+m.xp,0);return possible?Math.round(earned/possible*100):0}
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function renderMissions(){
+const c=document.getElementById("missions");c.innerHTML="";
+data.missions.forEach((m,i)=>{const d=document.createElement("div");d.className="mission "+(m.done?"complete":"");d.innerHTML=`<div class="check" onclick="completeMission(${i})">${m.done?"✓":""}</div><div><div class="mission-name">${esc(m.name)}</div><div class="mission-meta">${m.stat.toUpperCase()} // ${m.difficulty.toUpperCase()}</div></div><div><div class="xp">+${m.xp} XP</div><div class="difficulty ${m.difficulty}">${m.difficulty==="extreme"?"HIGH VALUE":m.difficulty==="hard"?"PRIORITY":"STANDARD"}</div></div>`;c.appendChild(d)});
+}
+function completeMission(i){
+let m=data.missions[i];if(m.done)return;m.done=true;data.xp+=m.xp;data.stats[m.stat]+=Math.ceil(m.xp/10);
+if(getGrowth()>=100&&!data.completedDays[dateKey()]){data.completedDays[dateKey()]=true;data.streak++}
+save();render();
+}
+function addMission(){
+let input=document.getElementById("missionInput"),name=input.value.trim();if(!name)return;
+if(data.missions.filter(m=>m.custom).length>=2){alert("MAXIMUM 2 CUSTOM DIRECTIVES PER DAY.");return}
+data.missions.push({name,xp:20,stat:"discipline",difficulty:"normal",done:false,custom:true});input.value="";save();render();
+}
+function resetDay(){if(!confirm("RESET ALL CURRENT DAY DIRECTIVES?"))return;data.missions.forEach(m=>m.done=false);save();render()}
+function getDateForDay(i){let d=new Date(),s=new Date(d);s.setDate(d.getDate()-d.getDay()+i);return dateKey(s)}
+function renderWeek(){let c=document.getElementById("week");c.innerHTML="";["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach((n,i)=>{let d=document.createElement("div");d.className="day "+(i===today?"active ":"")+(data.completedDays[getDateForDay(i)]?"complete":"");d.innerHTML=`<strong>${n}</strong><br>${i===today?"ACTIVE":"—"}`;c.appendChild(d)})}
+function render(){
+createDailyMissions();let p=WEEK[today],g=getGrowth();
+document.getElementById("rank").textContent=getRank();
+document.getElementById("discipline").textContent=data.stats.discipline;
+document.getElementById("focus").textContent=data.stats.focus;
+document.getElementById("capability").textContent=data.stats.capability;
+document.getElementById("focusDay").textContent=p.day+" // DAY "+String(today+1).padStart(2,"0");
+document.getElementById("focusName").textContent=p.focus;
+document.getElementById("focusDescription").textContent=p.description;
+document.getElementById("growthScore").textContent=g;
+document.getElementById("protocolStatus").textContent=g+"%";
+document.getElementById("percentage").textContent=g+"%";
+document.getElementById("dailyFill").style.width=g+"%";
+document.getElementById("xpFill").style.width=(data.xp%500)/5+"%";
+renderMissions();renderWeek();save();
+}
+document.getElementById("missionInput").addEventListener("keydown",e=>{if(e.key==="Enter")addMission()});
+render();
+</script>
+
+<div class="bottom-nav">
+  <button onclick="scrollToTop()">COMMAND</button>
+  <button onclick="scrollToMissions()">MISSIONS</button>
+  <button onclick="scrollToWeek()">WEEK</button>
+</div>
+</div>
+<script>
+function enterApp(){
+  document.getElementById("launch").classList.add("hide");
+  try{localStorage.setItem("icLaunchSeen","1")}catch(e){}
+}
+function scrollToTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function scrollToMissions(){document.getElementById("missions").scrollIntoView({behavior:"smooth",block:"start"})}
+function scrollToWeek(){document.getElementById("week").scrollIntoView({behavior:"smooth",block:"center"})}
+window.addEventListener("load",()=>{
+  try{if(localStorage.getItem("icLaunchSeen")==="1")document.getElementById("launch").classList.add("hide")}catch(e){}
+});
+</script>
+</body>
+</html>
